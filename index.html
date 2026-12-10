@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomogramme de circonférence splénique fœtale (14–40 SA)</title>
+    <style>
+        /* Palette médicale épurée : bleu ardoise, blanc, gris clair */
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary: #1e3a5f;
+            --primary-light: #2b547e;
+            --accent: #0284c7;
+            --accent-bg: #e0f2fe;
+            --border: #cbd5e1;
+            --border-light: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-light: #64748b;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --warn-bg: #fef3c7;
+            --warn-text: #92400e;
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --radius: 10px;
+            --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* En-tête sobre et médical */
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 1.25rem 1rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .header-title p {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-top: 0.2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.95rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-download {
+            background-color: #ffffff;
+            color: var(--primary);
+        }
+
+        .btn-download:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-copy {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .btn-copy:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Conteneur principal */
+        main {
+            max-width: 1120px;
+            margin: 1.5rem auto 2.5rem;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Grille des deux calculateurs */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 820px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.25rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .badge-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background-color: var(--accent-bg);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        select:focus, input:focus {
+            background-color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .unit-tag {
+            position: absolute;
+            right: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        /* Boîte de résultat */
+        .result-box {
+            margin-top: 1.1rem;
+            padding: 0.85rem 1rem;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+        }
+
+        .result-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            margin-top: 0.15rem;
+        }
+
+        .result-value {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* Jauge visuelle dans chaque bloc */
+        .gauge-container {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        .gauge-track {
+            position: relative;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(
+                to right,
+                #fde68a 0%,
+                #fde68a 20%,
+                #bbf7d0 20%,
+                #bbf7d0 80%,
+                #fecaca 80%,
+                #fecaca 100%
+            );
+            border: 1px solid var(--border);
+            margin: 0.4rem 0 0.35rem;
+        }
+
+        .gauge-median-tick {
+            position: absolute;
+            left: 50%;
+            top: -2px;
+            bottom: -2px;
+            width: 2px;
+            background-color: #15803d;
+            transform: translateX(-50%);
+        }
+
+        .gauge-marker {
+            position: absolute;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            transform: translate(-50%, -50%);
+            transition: left 0.25s ease;
+        }
+
+        .gauge-labels {
+            position: relative;
+            height: 1.9rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .gauge-lbl-p5 {
+            position: absolute;
+            left: 20%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .gauge-lbl-p50 {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .gauge-lbl-p95 {
+            position: absolute;
+            left: 80%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        /* Section Tableau */
+        .table-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .table-header-bar {
+            padding: 1.1rem 1.4rem;
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .table-header-bar h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .table-header-bar p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        thead th.num, tbody td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        tbody tr:hover {
+            background-color: #f0f9ff;
+        }
+
+        tbody tr.selected-row {
+            background-color: var(--accent-bg) !important;
+            color: #0c4a6e;
+            font-weight: 700;
+            box-shadow: inset 4px 0 0 var(--accent);
+        }
+
+        tbody td {
+            padding: 0.65rem 1.25rem;
+            white-space: nowrap;
+        }
+
+        .week-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 24px;
+            padding: 0 6px;
+            border-radius: 6px;
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        tr.selected-row .week-pill {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .selected-tag {
+            display: none;
+            margin-left: 0.5rem;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 999px;
+            background-color: #bae6fd;
+            color: #0369a1;
+        }
+
+        tr.selected-row .selected-tag {
+            display: inline-block;
+        }
+
+        /* Notification discrète */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            max-width: 1120px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête sobre et médical -->
+    <header>
+        <div class="header-inner">
+            <div class="header-title">
+                <h1>Nomogramme de circonférence splénique fœtale (14–40 SA)</h1>
+                <p>Valeurs prédites (cm) aux 5<sup>e</sup>, 50<sup>e</sup> et 95<sup>e</sup> percentiles et calculateurs statistiques</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="btnCopy" class="btn btn-copy" title="Copier le résumé des calculs dans le presse-papiers">
+                    Copier les résultats
+                </button>
+                <button type="button" id="btnDownload" class="btn btn-download" title="Enregistrer cette page autonome sur votre ordinateur">
+                    Télécharger (.html)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Deux blocs d'interrogation synchronisés -->
+        <section class="calc-grid" aria-label="Calculateurs du nomogramme">
+
+            <!-- BLOC 1 : Semaine + Percentile (%) ===> Diamètre / Circonférence (cm) -->
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <span class="badge-num">1</span>
+                        <h2>Valeur de recherche : Semaine + Percentile (%) &rArr; Diamètre / Circonférence (cm)</h2>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="weekSelect1">Semaine d'aménorrhée (14–40 SA)</label>
+                            <select id="weekSelect1">
+                                <option value="14">14 SA</option>
+                                <option value="15">15 SA</option>
+                                <option value="16">16 SA</option>
+                                <option value="17">17 SA</option>
+                                <option value="18">18 SA</option>
+                                <option value="19">19 SA</option>
+                                <option value="20">20 SA</option>
+                                <option value="21">21 SA</option>
+                                <option value="22">22 SA</option>
+                                <option value="23">23 SA</option>
+                                <option value="24" selected>24 SA</option>
+                                <option value="25">25 SA</option>
+                                <option value="26">26 SA</option>
+                                <option value="27">27 SA</option>
+                                <option value="28">28 SA</option>
+                                <option value="29">29 SA</option>
+                                <option value="30">30 SA</option>
+                                <option value="31">31 SA</option>
+                                <option value="32">32 SA</option>
+                                <option value="33">33 SA</option>
+                                <option value="34">34 SA</option>
+                                <option value="35">35 SA</option>
+                                <option value="36">36 SA</option>
+                                <option value="37">37 SA</option>
+                                <option value="38">38 SA</option>
+                                <option value="39">39 SA</option>
+                                <option value="40">40 SA</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="pctInput">Percentile recherché (1 à 99)</label>
+                            <div class="input-wrap">
+                                <input type="number" id="pctInput" min="1" max="99" step="1" value="49">
+                                <span class="unit-tag">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="result-box">
+                        <div>
+                            <div class="result-label">Diamètre / Circonférence calculé</div>
+                            <div class="result-sub" id="res1Exact">Précision Excel : 6,010433 cm</div>
+                        </div>
+                        <div class="result-value" id="res1Value">6,01 cm</div>
+                    </div>
+
+                    <!-- Jauge visuelle Bloc 1 -->
+                    <div class="gauge-container">
+                        <div class="gauge-track">
+                            <div class="gauge-median-tick"></div>
+                            <div class="gauge-marker" id="gaugeMarker1" style="left: 49.4%;"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <div class="gauge-lbl-p5" id="g1P5">5<sup>e</sup> : 4,10</div>
+                            <div class="gauge-lbl-p50" id="g1P50">50<sup>e</sup> : 6,04</div>
+                            <div class="gauge-lbl-p95" id="g1P95">95<sup>e</sup> : 7,98</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOC 2 : Semaine + Mesure (cm) ===> Percentile (%) -->
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <span class="badge-num">2</span>
+                        <h2>Valeur de recherche : Semaine + Mesure (cm) &rArr; Percentile (%)</h2>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="weekSelect2">Semaine d'aménorrhée (14–40 SA)</label>
+                            <select id="weekSelect2">
+                                <option value="14">14 SA</option>
+                                <option value="15">15 SA</option>
+                                <option value="16">16 SA</option>
+                                <option value="17">17 SA</option>
+                                <option value="18">18 SA</option>
+                                <option value="19">19 SA</option>
+                                <option value="20">20 SA</option>
+                                <option value="21">21 SA</option>
+                                <option value="22">22 SA</option>
+                                <option value="23">23 SA</option>
+                                <option value="24" selected>24 SA</option>
+                                <option value="25">25 SA</option>
+                                <option value="26">26 SA</option>
+                                <option value="27">27 SA</option>
+                                <option value="28">28 SA</option>
+                                <option value="29">29 SA</option>
+                                <option value="30">30 SA</option>
+                                <option value="31">31 SA</option>
+                                <option value="32">32 SA</option>
+                                <option value="33">33 SA</option>
+                                <option value="34">34 SA</option>
+                                <option value="35">35 SA</option>
+                                <option value="36">36 SA</option>
+                                <option value="37">37 SA</option>
+                                <option value="38">38 SA</option>
+                                <option value="39">39 SA</option>
+                                <option value="40">40 SA</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="valInput">Mesure observée (cm)</label>
+                            <div class="input-wrap">
+                                <input type="text" id="valInput" inputmode="decimal" value="6.01" placeholder="ex. 6,01">
+                                <span class="unit-tag">cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="result-box">
+                        <div>
+                            <div class="result-label">Percentile correspondant</div>
+                            <div class="result-sub" id="res2Exact">Exact : 49,38 % (Z = -0,02)</div>
+                        </div>
+                        <div class="result-value" id="res2Value">49 %</div>
+                    </div>
+
+                    <!-- Jauge visuelle Bloc 2 -->
+                    <div class="gauge-container">
+                        <div class="gauge-track">
+                            <div class="gauge-median-tick"></div>
+                            <div class="gauge-marker" id="gaugeMarker2" style="left: 49.5%;"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <div class="gauge-lbl-p5" id="g2P5">5<sup>e</sup> : 4,10</div>
+                            <div class="gauge-lbl-p50" id="g2P50">50<sup>e</sup> : 6,04</div>
+                            <div class="gauge-lbl-p95" id="g2P95">95<sup>e</sup> : 7,98</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Tableau complet des percentiles (27 lignes en HTML pur, 4 colonnes exactement) -->
+        <section class="table-card" aria-label="Tableau des percentiles de circonférence splénique fœtale">
+            <div class="table-header-bar">
+                <div>
+                    <h2>Tableau de référence des percentiles (14 à 40 SA)</h2>
+                    <p>Cliquez sur une ligne pour sélectionner automatiquement la semaine dans les deux calculateurs.</p>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table id="nomogramTable">
+                    <thead>
+                        <tr>
+                            <th>Semaine (SA)</th>
+                            <th class="num">5e percentile (cm)</th>
+                            <th class="num">50e percentile (cm)</th>
+                            <th class="num">95e percentile (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-week="14">
+                            <td><span class="week-pill">14</span>14 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">0,01</td>
+                            <td class="num">1,96</td>
+                            <td class="num">3,91</td>
+                        </tr>
+                        <tr data-week="15">
+                            <td><span class="week-pill">15</span>15 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">0,43</td>
+                            <td class="num">2,38</td>
+                            <td class="num">4,33</td>
+                        </tr>
+                        <tr data-week="16">
+                            <td><span class="week-pill">16</span>16 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">0,85</td>
+                            <td class="num">2,80</td>
+                            <td class="num">4,74</td>
+                        </tr>
+                        <tr data-week="17">
+                            <td><span class="week-pill">17</span>17 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">1,27</td>
+                            <td class="num">3,21</td>
+                            <td class="num">5,15</td>
+                        </tr>
+                        <tr data-week="18">
+                            <td><span class="week-pill">18</span>18 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">1,68</td>
+                            <td class="num">3,62</td>
+                            <td class="num">5,56</td>
+                        </tr>
+                        <tr data-week="19">
+                            <td><span class="week-pill">19</span>19 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">2,09</td>
+                            <td class="num">4,03</td>
+                            <td class="num">5,97</td>
+                        </tr>
+                        <tr data-week="20">
+                            <td><span class="week-pill">20</span>20 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">2,50</td>
+                            <td class="num">4,44</td>
+                            <td class="num">6,38</td>
+                        </tr>
+                        <tr data-week="21">
+                            <td><span class="week-pill">21</span>21 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">2,91</td>
+                            <td class="num">4,84</td>
+                            <td class="num">6,78</td>
+                        </tr>
+                        <tr data-week="22">
+                            <td><span class="week-pill">22</span>22 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">3,31</td>
+                            <td class="num">5,25</td>
+                            <td class="num">7,18</td>
+                        </tr>
+                        <tr data-week="23">
+                            <td><span class="week-pill">23</span>23 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">3,71</td>
+                            <td class="num">5,65</td>
+                            <td class="num">7,58</td>
+                        </tr>
+                        <tr data-week="24" class="selected-row">
+                            <td><span class="week-pill">24</span>24 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">4,10</td>
+                            <td class="num">6,04</td>
+                            <td class="num">7,98</td>
+                        </tr>
+                        <tr data-week="25">
+                            <td><span class="week-pill">25</span>25 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">4,50</td>
+                            <td class="num">6,44</td>
+                            <td class="num">8,38</td>
+                        </tr>
+                        <tr data-week="26">
+                            <td><span class="week-pill">26</span>26 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">4,89</td>
+                            <td class="num">6,83</td>
+                            <td class="num">8,77</td>
+                        </tr>
+                        <tr data-week="27">
+                            <td><span class="week-pill">27</span>27 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">5,28</td>
+                            <td class="num">7,22</td>
+                            <td class="num">9,16</td>
+                        </tr>
+                        <tr data-week="28">
+                            <td><span class="week-pill">28</span>28 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">5,67</td>
+                            <td class="num">7,61</td>
+                            <td class="num">9,54</td>
+                        </tr>
+                        <tr data-week="29">
+                            <td><span class="week-pill">29</span>29 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">6,05</td>
+                            <td class="num">7,99</td>
+                            <td class="num">9,93</td>
+                        </tr>
+                        <tr data-week="30">
+                            <td><span class="week-pill">30</span>30 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">6,43</td>
+                            <td class="num">8,37</td>
+                            <td class="num">10,31</td>
+                        </tr>
+                        <tr data-week="31">
+                            <td><span class="week-pill">31</span>31 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">6,81</td>
+                            <td class="num">8,75</td>
+                            <td class="num">10,69</td>
+                        </tr>
+                        <tr data-week="32">
+                            <td><span class="week-pill">32</span>32 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">7,19</td>
+                            <td class="num">9,13</td>
+                            <td class="num">11,07</td>
+                        </tr>
+                        <tr data-week="33">
+                            <td><span class="week-pill">33</span>33 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">7,56</td>
+                            <td class="num">9,50</td>
+                            <td class="num">11,44</td>
+                        </tr>
+                        <tr data-week="34">
+                            <td><span class="week-pill">34</span>34 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">7,93</td>
+                            <td class="num">9,87</td>
+                            <td class="num">11,81</td>
+                        </tr>
+                        <tr data-week="35">
+                            <td><span class="week-pill">35</span>35 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">8,30</td>
+                            <td class="num">10,24</td>
+                            <td class="num">12,18</td>
+                        </tr>
+                        <tr data-week="36">
+                            <td><span class="week-pill">36</span>36 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">8,67</td>
+                            <td class="num">10,61</td>
+                            <td class="num">12,55</td>
+                        </tr>
+                        <tr data-week="37">
+                            <td><span class="week-pill">37</span>37 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">9,03</td>
+                            <td class="num">10,97</td>
+                            <td class="num">12,91</td>
+                        </tr>
+                        <tr data-week="38">
+                            <td><span class="week-pill">38</span>38 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">9,39</td>
+                            <td class="num">11,33</td>
+                            <td class="num">13,28</td>
+                        </tr>
+                        <tr data-week="39">
+                            <td><span class="week-pill">39</span>39 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">9,75</td>
+                            <td class="num">11,69</td>
+                            <td class="num">13,64</td>
+                        </tr>
+                        <tr data-week="40">
+                            <td><span class="week-pill">40</span>40 SA<span class="selected-tag">Sélectionnée</span></td>
+                            <td class="num">10,10</td>
+                            <td class="num">12,05</td>
+                            <td class="num">14,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Source : Nomogramme de circonférence splénique fœtale (fetal splenic circumference.xlsx).</span>
+        <span>Calculs gaussiens inverses et cumulés conformes à Excel.</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            // Données exactes du nomogramme (Semaine: [5th, 50th, 95th])
+            const NOMOGRAM = {
+                14: [0.01, 1.96, 3.91],
+                15: [0.43, 2.38, 4.33],
+                16: [0.85, 2.80, 4.74],
+                17: [1.27, 3.21, 5.15],
+                18: [1.68, 3.62, 5.56],
+                19: [2.09, 4.03, 5.97],
+                20: [2.50, 4.44, 6.38],
+                21: [2.91, 4.84, 6.78],
+                22: [3.31, 5.25, 7.18],
+                23: [3.71, 5.65, 7.58],
+                24: [4.10, 6.04, 7.98],
+                25: [4.50, 6.44, 8.38],
+                26: [4.89, 6.83, 8.77],
+                27: [5.28, 7.22, 9.16],
+                28: [5.67, 7.61, 9.54],
+                29: [6.05, 7.99, 9.93],
+                30: [6.43, 8.37, 10.31],
+                31: [6.81, 8.75, 10.69],
+                32: [7.19, 9.13, 11.07],
+                33: [7.56, 9.50, 11.44],
+                34: [7.93, 9.87, 11.81],
+                35: [8.30, 10.24, 12.18],
+                36: [8.67, 10.61, 12.55],
+                37: [9.03, 10.97, 12.91],
+                38: [9.39, 11.33, 13.28],
+                39: [9.75, 11.69, 13.64],
+                40: [10.10, 12.05, 14.00]
+            };
+
+            // Inverse de la loi normale centrée réduite (NORMSINV / NORM.S.INV) - Acklam
+            function normPPF(p) {
+                if (p <= 0 || p >= 1) return NaN;
+                const a = [
+                    -3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+                    1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00
+                ];
+                const b = [
+                    -5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+                    6.680131188771972e+01, -1.328068155288572e+01
+                ];
+                const c = [
+                    -7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+                    -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00
+                ];
+                const d = [
+                    7.784695709041462e-03, 3.224671290700398e-01,
+                    2.445134137142996e+00, 3.754408661907416e+00
+                ];
+
+                const plow = 0.02425;
+                const phigh = 1 - plow;
+
+                if (p < plow) {
+                    const q = Math.sqrt(-2 * Math.log(p));
+                    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+                           ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+                }
+                if (p > phigh) {
+                    const q = Math.sqrt(-2 * Math.log(1 - p));
+                    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+                            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+                }
+
+                const q = p - 0.5;
+                const r = q * q;
+                return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+                       (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+            }
+
+            // Fonction de répartition de la loi normale centrée réduite (NORM.S.DIST)
+            function normCDF(z) {
+                const t = 1 / (1 + 0.2316419 * Math.abs(z));
+                const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+                const prob = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+                return z >= 0 ? 1 - prob : prob;
+            }
+
+            const Z95 = normPPF(0.95);
+
+            // Éléments DOM
+            const weekSelect1 = document.getElementById('weekSelect1');
+            const weekSelect2 = document.getElementById('weekSelect2');
+            const pctInput = document.getElementById('pctInput');
+            const valInput = document.getElementById('valInput');
+
+            const res1Value = document.getElementById('res1Value');
+            const res1Exact = document.getElementById('res1Exact');
+            const res2Value = document.getElementById('res2Value');
+            const res2Exact = document.getElementById('res2Exact');
+
+            const gaugeMarker1 = document.getElementById('gaugeMarker1');
+            const g1P5 = document.getElementById('g1P5');
+            const g1P50 = document.getElementById('g1P50');
+            const g1P95 = document.getElementById('g1P95');
+
+            const gaugeMarker2 = document.getElementById('gaugeMarker2');
+            const g2P5 = document.getElementById('g2P5');
+            const g2P50 = document.getElementById('g2P50');
+            const g2P95 = document.getElementById('g2P95');
+
+            const tableRows = document.querySelectorAll('#nomogramTable tbody tr');
+            const btnDownload = document.getElementById('btnDownload');
+            const btnCopy = document.getElementById('btnCopy');
+            const toast = document.getElementById('toast');
+
+            let currentWeek = 24;
+            let toastTimeout = null;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+            }
+
+            function fmtFr(num, decimals) {
+                return num.toFixed(decimals).replace('.', ',');
+            }
+
+            // Position visuelle sur la jauge (5e perc = 20%, 50e perc = 50%, 95e perc = 80%)
+            function computeGaugePosition(val, p5, p95) {
+                if (p95 === p5) return 50;
+                const pos = 20 + ((val - p5) / (p95 - p5)) * 60;
+                return Math.max(2, Math.min(98, pos));
+            }
+
+            // Mise à jour des calculs des deux blocs
+            function updateCalculations() {
+                const [p5, p50, p95] = NOMOGRAM[currentWeek];
+                const sd = (p95 - p5) / (2 * Z95);
+
+                // Légendes des jauges
+                const p5Txt = '5ᵉ : ' + fmtFr(p5, 2);
+                const p50Txt = '50ᵉ : ' + fmtFr(p50, 2);
+                const p95Txt = '95ᵉ : ' + fmtFr(p95, 2);
+                g1P5.textContent = p5Txt;
+                g1P50.textContent = p50Txt;
+                g1P95.textContent = p95Txt;
+                g2P5.textContent = p5Txt;
+                g2P50.textContent = p50Txt;
+                g2P95.textContent = p95Txt;
+
+                // --- BLOC 1 : Percentile -> Valeur (cm) ---
+                const rawPct = parseFloat(String(pctInput.value).replace(',', '.'));
+                if (!isNaN(rawPct) && rawPct > 0 && rawPct < 100) {
+                    const val = p50 + sd * normPPF(rawPct / 100);
+                    res1Value.textContent = fmtFr(val, 2) + ' cm';
+                    res1Exact.textContent = 'Précision Excel : ' + fmtFr(val, 6) + ' cm';
+                    gaugeMarker1.style.left = computeGaugePosition(val, p5, p95) + '%';
+                } else {
+                    res1Value.textContent = '— cm';
+                    res1Exact.textContent = 'Entrez un percentile entre 1 et 99';
+                }
+
+                // --- BLOC 2 : Mesure (cm) -> Percentile (%) ---
+                const rawVal = parseFloat(String(valInput.value).replace(',', '.'));
+                if (!isNaN(rawVal) && rawVal >= 0) {
+                    const z = (rawVal - p50) / sd;
+                    const exactPct = normCDF(z) * 100;
+                    const roundedPct = Math.round(exactPct);
+                    res2Value.textContent = roundedPct + ' %';
+                    res2Exact.textContent = 'Exact : ' + fmtFr(exactPct, 2) + ' % (Z = ' + fmtFr(z, 2) + ')';
+                    gaugeMarker2.style.left = computeGaugePosition(rawVal, p5, p95) + '%';
+                } else {
+                    res2Value.textContent = '— %';
+                    res2Exact.textContent = 'Saisissez une mesure valide en cm';
+                }
+            }
+
+            // Synchronisation de la semaine entre les sélecteurs et le tableau
+            function setSelectedWeek(week, scrollToRow) {
+                const wk = Number(week);
+                if (!NOMOGRAM[wk]) return;
+                currentWeek = wk;
+                weekSelect1.value = String(wk);
+                weekSelect2.value = String(wk);
+
+                tableRows.forEach(row => {
+                    const isMatch = Number(row.dataset.week) === wk;
+                    row.classList.toggle('selected-row', isMatch);
+                    if (isMatch && scrollToRow) {
+                        row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+
+                updateCalculations();
+            }
+
+            // Écouteurs d'événements
+            weekSelect1.addEventListener('change', (e) => setSelectedWeek(e.target.value, true));
+            weekSelect2.addEventListener('change', (e) => setSelectedWeek(e.target.value, true));
+            pctInput.addEventListener('input', updateCalculations);
+            valInput.addEventListener('input', updateCalculations);
+
+            tableRows.forEach(row => {
+                row.addEventListener('click', () => {
+                    setSelectedWeek(row.dataset.week, false);
+                });
+            });
+
+            // Copier les résultats dans le presse-papiers
+            btnCopy.addEventListener('click', () => {
+                const [p5, p50, p95] = NOMOGRAM[currentWeek];
+                const summary = [
+                    `Nomogramme de circonférence splénique fœtale — ${currentWeek} SA`,
+                    `Références (${currentWeek} SA) : 5e perc. = ${fmtFr(p5, 2)} cm | 50e perc. = ${fmtFr(p50, 2)} cm | 95e perc. = ${fmtFr(p95, 2)} cm`,
+                    `Recherche Percentile (${pctInput.value} %) -> ${res1Value.textContent} (${res1Exact.textContent})`,
+                    `Recherche Mesure (${valInput.value} cm) -> ${res2Value.textContent} (${res2Exact.textContent})`
+                ].join('\n');
+
+                const textarea = document.createElement('textarea');
+                textarea.value = summary;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Résultats copiés dans le presse-papiers');
+                } catch (err) {
+                    showToast('Impossible de copier automatiquement');
+                }
+                document.body.removeChild(textarea);
+            });
+
+            // Télécharger la page HTML complète et autonome
+            btnDownload.addEventListener('click', () => {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'nomogramme_circonference_splenique_foetale.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Fichier HTML téléchargé');
+            });
+
+            // Initialisation au chargement
+            updateCalculations();
+        })();
+    </script>
+</body>
+</html>
